@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ventoy Theme Studio — Visual Ventoy Theme Generator</title>
+  <meta name="description" content="Modern, browser-based Ventoy Theme Studio. Visually create, edit, preview, import, and export Ventoy themes entirely client-side." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="studio-shell" id="app">
+    <!-- ================================================================
+         TOP TOOLBAR
+         ================================================================ -->
+    <header class="toolbar" role="banner">
+      <div class="toolbar-group">
+        <div class="brand" aria-label="Ventoy Theme Studio">
+          <span class="brand-icon" aria-hidden="true">V</span>
+          <span class="hide-mobile" data-i18n="brandName">Ventoy Theme Studio</span>
+        </div>
+        <span class="toolbar-divider hide-mobile" aria-hidden="true"></span>
+        <label class="sr-only" for="projectNameInput" data-i18n="themeNameAria">Theme Name</label>
+        <input
+          id="projectNameInput"
+          class="project-name-input"
+          type="text"
+          value="My Ventoy Theme"
+          data-i18n-aria="themeNameAria"
+          data-i18n-title="themeNameTitle"
+          aria-label="Theme Name"
+          title="Click to rename theme"
+        />
+        <span class="toolbar-divider hide-mobile" aria-hidden="true"></span>
+        <button id="btnNewTheme" class="btn btn-ghost btn-sm hide-mobile" data-i18n-title="newTitle" data-i18n-aria="new" title="New Theme (Ctrl+N)" aria-label="New">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span class="hide-tablet" data-i18n="new">New</span>
+        </button>
+        <button id="btnImport" class="btn btn-ghost btn-sm hide-mobile" data-i18n-title="importTitle" data-i18n-aria="import" title="Import ZIP, theme.txt, or JSON Project (Ctrl+O)" aria-label="Import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="hide-tablet" data-i18n="import">Import</span>
+        </button>
+        <button id="btnSaveProject" class="btn btn-ghost btn-sm hide-mobile" data-i18n-title="saveTitle" data-i18n-aria="save" title="Save JSON Project (Ctrl+S)" aria-label="Save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span class="hide-tablet" data-i18n="save">Save</span>
+        </button>
+      </div>
+
+      <div class="toolbar-group hide-mobile">
+        <button id="btnUndo" class="btn btn-ghost btn-icon" data-i18n-title="undoTitle" data-i18n-aria="scUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button id="btnRedo" class="btn btn-ghost btn-icon" data-i18n-title="redoTitle" data-i18n-aria="scRedo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button id="btnRandomize" class="btn btn-sm" data-i18n-title="randomTitle" data-i18n-aria="randomTitle" title="Generate Random Theme" aria-label="Generate Random Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span data-i18n="random">Random</span>
+        </button>
+        <button id="btnToggleCode" class="btn btn-sm" data-i18n-title="codeTitle" data-i18n-aria="codeTitle" title="Inspect Generated theme.txt & ventoy.json" aria-label="Inspect Generated theme.txt & ventoy.json">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="hide-tablet" data-i18n="code">Code</span>
+        </button>
+        <button id="btnShareUrl" class="btn btn-ghost btn-icon" data-i18n-title="shareTitle" data-i18n-aria="shareTitle" title="Copy Shareable Theme URL" aria-label="Copy Shareable Theme URL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <label class="sr-only" for="langSelect" data-i18n="langSelectAria">Interface Language</label>
+        <select id="langSelect" class="select select-compact" data-i18n-title="langSelectTitle" data-i18n-aria="langSelectAria" title="Change Language" aria-label="Interface Language">
+          <option value="en">EN</option>
+          <option value="tr">TR</option>
+        </select>
+        <button id="btnCycleTheme" class="btn btn-ghost btn-icon" data-i18n-title="uiThemeTitle" data-i18n-aria="uiThemeTitle" title="Switch UI Theme (Dark / Light / High Contrast)" aria-label="Switch UI Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button id="btnShortcuts" class="btn btn-ghost btn-icon hide-mobile" data-i18n-title="shortcutsTitle" data-i18n-aria="shortcutsHeading" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button id="btnToggleInspector" class="btn btn-ghost btn-icon hide-mobile" data-i18n-title="inspectorTitle" data-i18n-aria="inspectorTitle" title="Toggle Properties Inspector" aria-label="Toggle Properties Inspector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+        <button id="btnExportZip" class="btn btn-primary btn-sm" data-i18n-title="exportZipTitle" data-i18n-aria="exportZip" title="Export Ventoy ZIP (Ctrl+Shift+E)" aria-label="Export ZIP">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="exportZip">Export ZIP</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         MAIN WORKSPACE
+         ================================================================ -->
+    <div class="workspace" id="workspace">
+      <!-- Left Activity Rail -->
+      <nav class="activity-rail" role="tablist" aria-label="Theme Editor Sections" aria-orientation="vertical">
+        <button class="rail-btn active" role="tab" aria-selected="true" data-tab="presets" data-i18n-title="tab_presets" data-i18n-aria="tab_presets" title="Presets" aria-label="Presets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="background" data-i18n-title="tab_background" data-i18n-aria="tab_background" title="Background" aria-label="Background">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="fonts" data-i18n-title="tab_fonts" data-i18n-aria="tab_fonts" title="Fonts" aria-label="Fonts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="colors" data-i18n-title="tab_colors" data-i18n-aria="tab_colors" title="Colors" aria-label="Colors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="icons" data-i18n-title="tab_icons" data-i18n-aria="tab_icons" title="Icons" aria-label="Icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="menu" data-i18n-title="tab_menu" data-i18n-aria="tab_menu" title="Boot Menu" aria-label="Boot Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="animation" data-i18n-title="tab_animation" data-i18n-aria="tab_animation" title="Animation & FX" aria-label="Animation & FX">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="options" data-i18n-title="tab_options" data-i18n-aria="tab_options" title="Ventoy Options" aria-label="Ventoy Options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="rail-btn" role="tab" aria-selected="false" data-tab="export" data-i18n-title="tab_export" data-i18n-aria="tab_export" title="Export & Validate" aria-label="Export & Validate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </nav>
+
+      <!-- Left Contextual Sidebar Panel -->
+      <aside class="sidebar-panel" aria-label="Editor Controls">
+        <div class="panel-header">
+          <h1 class="panel-title" id="sidebarTitle">Presets</h1>
+          <span class="badge badge-info" id="sidebarBadge">12 Themes</span>
+        </div>
+        <div class="panel-scroll" id="sidebarContent"></div>
+      </aside>
+
+      <!-- Center Live Preview Stage -->
+      <main class="canvas-stage" aria-label="Live Boot Screen Preview">
+        <div class="mobile-readonly-banner">
+          <span data-i18n="mobileReadonly">Read-only preview mode (desktop recommended for editing)</span>
+          <select id="mobilePresetSelect" class="select select-compact" aria-label="Switch preset"></select>
+        </div>
+
+        <div class="stage-bar">
+          <div class="toolbar-group">
+            <label class="sr-only" for="resolutionSelect">Preview Resolution</label>
+            <select id="resolutionSelect" class="select select-compact" title="Preview Resolution">
+              <option value="1920x1080">1920 × 1080 (16:9)</option>
+              <option value="1366x768">1366 × 768 (16:9)</option>
+              <option value="1280x800">1280 × 800 (16:10)</option>
+              <option value="1024x768">1024 × 768 (4:3)</option>
+            </select>
+            <label class="sr-only" for="zoomSelect">Canvas Zoom</label>
+            <select id="zoomSelect" class="select select-compact" title="Preview Zoom">
+              <option value="fit" data-i18n="zoomFit">Fit</option>
+              <option value="0.5">50%</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+            </select>
+            <button id="btnToggleGrid" class="btn btn-ghost btn-sm hide-mobile" data-i18n="grid" data-i18n-title="gridTitle" title="Toggle Alignment Grid">Grid</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="field-value hide-mobile" id="previewHint" data-i18n="previewHint">↑↓ Navigate • Drag Menu to Move</span>
+            <button id="btnSimCountdown" class="btn btn-ghost btn-sm" data-i18n-title="timerTitle" title="Toggle Countdown Simulation">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span data-i18n="timer">Timer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="stageViewport">
+          <div class="preview-frame-wrapper" id="previewFrameWrapper">
+            <div
+              class="preview-screen"
+              id="previewScreen"
+              tabindex="0"
+              role="application"
+              aria-label="Interactive Ventoy Boot Screen Preview. Use Up and Down arrow keys to change the selected boot entry."
+            >
+              <div class="preview-bg-layer" id="previewBgLayer"></div>
+              <canvas class="preview-fx-canvas" id="previewFxCanvas" aria-hidden="true"></canvas>
+              <div class="preview-grid-overlay" id="previewGridOverlay" aria-hidden="true"></div>
+
+              <!-- Title -->
+              <div class="pv-title" id="pvTitle" data-element="title"></div>
+
+              <!-- Boot Menu -->
+              <div class="pv-boot-menu" id="pvBootMenu" data-element="menu">
+                <div class="pv-drag-hud" id="pvDragHud">15%, 22% • 70% × 55%</div>
+                <div class="pv-boot-menu-inner" id="pvMenuItems" role="listbox" aria-label="Boot Menu Entries"></div>
+                <div class="pv-resize-handle" id="pvResizeHandle" title="Drag to resize boot menu"></div>
+              </div>
+
+              <!-- Progress Bar & Countdown -->
+              <div class="pv-progress-wrap" id="pvProgressWrap" data-element="progress">
+                <div class="pv-countdown-text" id="pvCountdownText"></div>
+                <div class="pv-progress-track" id="pvProgressTrack">
+                  <div class="pv-progress-fill" id="pvProgressFill"></div>
+                </div>
+              </div>
+
+              <!-- Ventoy Version Watermark -->
+              <div class="pv-ventoy-ver" id="pvVentoyVer"></div>
+
+              <!-- Help Bar -->
+              <div class="pv-help-bar" id="pvHelpBar" data-element="help"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Code Inspector Overlay -->
+        <div class="code-overlay" id="codeOverlay" role="dialog" aria-label="Generated Theme Code Inspector">
+          <div class="code-overlay-header">
+            <div class="toolbar-group">
+              <div class="segmented" style="width: 240px;">
+                <button class="segmented-btn active" data-code-tab="theme.txt">theme.txt</button>
+                <button class="segmented-btn" data-code-tab="ventoy.json">ventoy.json</button>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <button id="btnCopyCode" class="btn btn-sm" data-i18n="copy">Copy</button>
+              <button id="btnCloseCode" class="btn btn-ghost btn-sm btn-icon" data-i18n-aria="close" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+          <pre class="code-pre" id="codeOutput"></pre>
+        </div>
+      </main>
+
+      <!-- Right Properties Inspector -->
+      <aside class="inspector" id="inspectorPanel" aria-label="Properties Inspector">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="properties">Properties</h2>
+          <span class="badge badge-info" id="inspectorSelectionBadge">Menu</span>
+        </div>
+        <div class="panel-scroll" id="inspectorContent"></div>
+      </aside>
+    </div>
+
+    <!-- ================================================================
+         BOTTOM STATUS BAR
+         ================================================================ -->
+    <footer class="statusbar" role="contentinfo">
+      <div class="status-group">
+        <span class="status-item" id="statusMessage">
+          <span class="dot dot-ok" aria-hidden="true"></span>
+          <span data-i18n="ready">Ready</span>
+        </span>
+        <button class="status-btn" id="statusValidationBtn" title="Click to inspect validation checks">
+          <span class="dot dot-ok" id="statusValidationDot" aria-hidden="true"></span>
+          <span id="statusValidationText">Theme Valid</span>
+        </button>
+        <span class="status-item hide-mobile" id="statusAutosave" data-i18n="autosaved">Autosaved</span>
+      </div>
+      <div class="status-group">
+        <span class="status-item hide-mobile" id="statusHistory">History 1/120</span>
+        <span class="status-item hide-mobile" id="statusSelectedEntry">Selected: Windows 11</span>
+        <span class="status-item" id="statusExportSize">Export ~48 KB</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="fileImportInput" accept=".zip,.txt,.json" hidden />
+  <input type="file" id="fileBgInput" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
+  <input type="file" id="fileFontInput" accept=".ttf,.otf" hidden />
+  <input type="file" id="fileIconInput" accept="image/png,image/svg+xml" hidden />
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="shortcutsTitle" data-i18n="shortcutsHeading">Keyboard Shortcuts</h2>
+        <button class="btn btn-ghost btn-sm btn-icon" id="btnCloseShortcuts" data-i18n-aria="close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-row"><span data-i18n="scNew">New Theme</span><span><kbd>Ctrl</kbd> + <kbd>N</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scImport">Import Theme (ZIP / theme.txt / JSON)</span><span><kbd>Ctrl</kbd> + <kbd>O</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scSave">Save Project (JSON)</span><span><kbd>Ctrl</kbd> + <kbd>S</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scExport">Export Ventoy ZIP</span><span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scUndo">Undo</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scRedo">Redo</span><span><kbd>Ctrl</kbd> + <kbd>Y</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scDelete">Remove Selected Entry / Asset</span><span><kbd>Delete</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scNav">Navigate Boot Menu Entries</span><span><kbd>↑</kbd> / <kbd>↓</kbd></span></div>
+        <div class="shortcut-row"><span data-i18n="scBoot">Simulate Boot Selected Entry</span><span><kbd>Enter</kbd></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

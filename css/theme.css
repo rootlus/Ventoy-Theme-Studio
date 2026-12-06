@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Ventoy Theme Studio — Design Tokens & Themes (Dark Default, Light, High Contrast)
+   Inspired by VS Code, Figma, Windows 11 Fluent & Material Design 3
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surface Elevation (Dark Mode Default) */
+  --bg-app: #0c0e14;
+  --bg-toolbar: #12151f;
+  --bg-rail: #10131c;
+  --bg-panel: #151924;
+  --bg-panel-elevated: #1c2130;
+  --bg-input: #0e1119;
+  --bg-input-hover: #171c29;
+  --bg-canvas: #080a0f;
+  --bg-canvas-dot: rgba(255, 255, 255, 0.06);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(79, 140, 255, 0.16);
+  --bg-badge: rgba(255, 255, 255, 0.07);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-focus: #4f8cff;
+
+  /* Text */
+  --text-primary: #eef2ff;
+  --text-secondary: #9aa5be;
+  --text-muted: #66708a;
+  --text-on-accent: #ffffff;
+
+  /* Brand & Semantic Accents */
+  --accent: #4f8cff;
+  --accent-hover: #3b7bff;
+  --accent-soft: rgba(79, 140, 255, 0.16);
+  --accent-secondary: #8b5cf6;
+
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+  /* Dimensions */
+  --toolbar-h: 46px;
+  --statusbar-h: 28px;
+  --rail-w: 54px;
+  --sidebar-w: 316px;
+  --inspector-w: 296px;
+
+  /* Transitions */
+  --ease-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --ease-smooth: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Light Mode */
+[data-ui-theme="light"] {
+  --bg-app: #f2f4f8;
+  --bg-toolbar: #ffffff;
+  --bg-rail: #f7f8fb;
+  --bg-panel: #ffffff;
+  --bg-panel-elevated: #f3f5fa;
+  --bg-input: #f5f7fb;
+  --bg-input-hover: #eaeef7;
+  --bg-canvas: #e5e9f2;
+  --bg-canvas-dot: rgba(15, 23, 42, 0.1);
+  --bg-hover: rgba(15, 23, 42, 0.05);
+  --bg-active: rgba(37, 99, 235, 0.12);
+  --bg-badge: rgba(15, 23, 42, 0.06);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --border-focus: #2563eb;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+}
+
+/* High Contrast Mode (Accessibility) */
+[data-ui-theme="high-contrast"] {
+  --bg-app: #000000;
+  --bg-toolbar: #000000;
+  --bg-rail: #000000;
+  --bg-panel: #050505;
+  --bg-panel-elevated: #111111;
+  --bg-input: #000000;
+  --bg-input-hover: #141414;
+  --bg-canvas: #000000;
+  --bg-canvas-dot: rgba(255, 255, 255, 0.2);
+  --bg-hover: rgba(255, 255, 255, 0.16);
+  --bg-active: rgba(255, 230, 0, 0.22);
+  --bg-badge: #1a1a1a;
+
+  --border-subtle: #555555;
+  --border-default: #888888;
+  --border-strong: #ffffff;
+  --border-focus: #ffea00;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --text-muted: #c2c2c2;
+  --text-on-accent: #000000;
+
+  --accent: #ffea00;
+  --accent-hover: #ffd500;
+  --accent-soft: rgba(255, 234, 0, 0.22);
+
+  --success: #00ff66;
+  --warning: #ffcc00;
+  --danger: #ff4d4d;
+}
